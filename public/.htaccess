@@ -1,0 +1,29 @@
+# Apache / cPanel configuration for Perfect Health Solutions (Vite SPA)
+Options -MultiViews
+RewriteEngine On
+
+# Serve existing files and directories directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Fallback all other paths to index.html
+RewriteRule ^ index.html [L]
+
+# Ensure proper MIME types for media and presentations
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4
+  AddType application/pdf .pdf
+  AddType application/vnd.openxmlformats-officedocument.presentationml.presentation .pptx
+</IfModule>
+
+# Browser caching for hashed build assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
+  ExpiresByType application/pdf "access plus 1 week"
+</IfModule>

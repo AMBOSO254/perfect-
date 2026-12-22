@@ -1,0 +1,8 @@
+{
+  "name": "Wellness with Miss G",
+  "description": "Holistic botanical wellness platform, clinical organic supplement storefront, and personalized health programs by Eunice Gunga across Africa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
