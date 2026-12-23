@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { CartItem } from '../types/wellness';
 import { buildWhatsAppUrl } from '../data/programsAndContent';
+import { ProductPhoto } from './ProductPhoto';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -144,12 +145,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     key={product.id}
                     className="rounded-2xl bg-white border border-[#0D4F2C]/10 p-3.5 flex items-center gap-3.5 shadow-sm"
                   >
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      referrerPolicy="no-referrer"
-                      className="w-16 h-16 rounded-xl object-cover shrink-0 bg-[#FCF8EE]"
-                    />
+                    <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-[#0D4F2C]/8">
+                      <ProductPhoto product={product} compact />
+                    </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-bold text-[#0D4F2C] truncate">
                         {product.name}

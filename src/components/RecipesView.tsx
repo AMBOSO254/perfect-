@@ -17,6 +17,7 @@ import {
 import { HealthProtocol, SupplementProduct } from '../types/wellness';
 import { HEALTH_PROTOCOLS, buildWhatsAppUrl } from '../data/programsAndContent';
 import { SUPPLEMENT_PRODUCTS } from '../data/products';
+import { ProductPhoto } from './ProductPhoto';
 
 interface RecipesViewProps {
   onViewProduct: (product: SupplementProduct) => void;
@@ -365,12 +366,9 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
                             className="rounded-2xl bg-[#FCF8EE] border border-[#0D4F2C]/12 p-4 flex flex-col justify-between gap-4"
                           >
                             <div className="flex items-center gap-3.5">
-                              <img
-                                src={product.image}
-                                alt={product.name}
-                                referrerPolicy="no-referrer"
-                                className="w-16 h-16 rounded-xl object-cover shrink-0"
-                              />
+                              <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-[#0D4F2C]/8">
+                                <ProductPhoto product={product} compact />
+                              </div>
                               <div className="min-w-0">
                                 <p className="font-mono text-[10px] font-bold text-[#E3007B] truncate">
                                   {product.category}

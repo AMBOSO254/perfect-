@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { SupplementProduct } from '../types/wellness';
 import { CERTIFICATIONS, buildWhatsAppUrl } from '../data/programsAndContent';
+import { ProductPhoto } from './ProductPhoto';
 
 interface ProductDetailModalProps {
   product: SupplementProduct | null;
@@ -53,13 +54,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           {/* Left Image & Safety Standards */}
           <div className="lg:col-span-5 bg-white p-6 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#0D4F2C]/10">
             <div className="space-y-4">
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-[#FCF8EE]">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-[#F5F4F2] border border-[#0D4F2C]/8">
+                <ProductPhoto product={product} />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">

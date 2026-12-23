@@ -23,6 +23,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { Footer } from './components/Footer';
 import { loadStories } from './utils/storyStorage';
+import { SUPPLEMENT_PRODUCTS } from './data/products';
 import {
   applyPageSeo,
   normalizePathname,
@@ -53,7 +54,12 @@ export default function App() {
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
-      return saved ? (JSON.parse(saved) as CartItem[]) : [];
+      if (!saved) return [];
+      const parsed = JSON.parse(saved) as CartItem[];
+      return parsed.map((item) => {
+        const latest = SUPPLEMENT_PRODUCTS.find((p) => p.id === item.product.id);
+        return latest ? { ...item, product: latest } : item;
+      });
     } catch {
       return [];
     }

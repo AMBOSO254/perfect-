@@ -15,9 +15,6 @@ export function buildWhatsAppUrl(message: string): string {
 
 const IMG_HERO = '/src/assets/images/hero_botanical_backdrop_1797500572992.jpg';
 const IMG_FOUNDER = '/src/assets/images/founder_eunice_portrait_1797500575233.jpg';
-const IMG_CAPSULES = '/src/assets/images/product_botanical_capsules_1797500574954.jpg';
-const IMG_BREW = '/src/assets/images/product_herbal_brew_1797500574613.jpg';
-const IMG_SOFTGELS = '/src/assets/images/product_cellular_softgels_1797500575006.jpg';
 
 export const HERO_BACKDROP_IMAGE = IMG_HERO;
 export const FOUNDER_PORTRAIT_IMAGE = IMG_FOUNDER;
@@ -55,7 +52,7 @@ export const MASTERCLASS_VIDEOS: MasterclassVideo[] = [
       'Calm upper digestive irritation with simple meal-timing habits',
       'Support esophageal comfort and balanced stomach acidity',
     ],
-    posterImage: IMG_CAPSULES,
+    posterImage: '/assets/aistudio/Colon_Detox_061a08e2.jpg',
     embedType: 'tiktok',
     embedUrl:
       'https://www.tiktok.com/@perfecthealthsolutionske/video/7638512650061712660?is_from_webapp=1&sender_device=pc&web_id=7717284884033979922',
@@ -74,7 +71,7 @@ export const MASTERCLASS_VIDEOS: MasterclassVideo[] = [
       'Ease post-meal burning and nighttime acid discomfort naturally',
       'Pair soothing botanical support with restorative eating rhythms',
     ],
-    posterImage: IMG_BREW,
+    posterImage: '/assets/aistudio/Liver_care_3f8e670f.jpg',
     embedType: 'tiktok',
     embedUrl:
       'https://www.tiktok.com/@perfecthealthsolutionske/video/7618610206955556117?is_from_webapp=1&sender_device=pc&web_id=7717284884033979922',
@@ -93,7 +90,7 @@ export const MASTERCLASS_VIDEOS: MasterclassVideo[] = [
       'Prevent heavy post-meal bloating and digestive stagnation',
       'Rebuild steady satiety and balanced appetite cues naturally',
     ],
-    posterImage: IMG_SOFTGELS,
+    posterImage: '/assets/aistudio/TRIMTONE-TEA-2_6364ad0c.jpg',
     embedType: 'tiktok',
     embedUrl:
       'https://www.tiktok.com/@perfecthealthsolutionske/video/7719999279196032276?is_from_webapp=1&sender_device=pc&web_id=7717284884033979922',
@@ -278,7 +275,7 @@ export const PROGRAM_DETAILS: Record<'meditation' | 'nutrition' | 'business', Pr
       'Supplements work exponentially better when paired with anti-inflammatory whole foods available right in your local market—from sukuma wiki, moringa, and avocado to wild hibiscus, millet, and clean fermented greens. No imported fad ingredients required.',
     videoTitle: 'Blood-Sugar Plate Architecture Walkthrough',
     videoDuration: '02:20',
-    videoPoster: IMG_BREW,
+    videoPoster: '/assets/aistudio/image_97cc44af.png',
     milestones: [
       {
         step: '01',

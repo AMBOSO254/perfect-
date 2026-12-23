@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { ProductCategory, SupplementProduct } from '../types/wellness';
 import { PRODUCT_CATEGORIES, SUPPLEMENT_PRODUCTS } from '../data/products';
+import { ProductPhoto } from './ProductPhoto';
 
 interface StoreViewProps {
   selectedCategory: ProductCategory;
@@ -138,18 +139,15 @@ export const StoreView: React.FC<StoreViewProps> = ({
                 onClick={() => onViewProduct(product)}
                 className="cursor-pointer flex-1 flex flex-col"
               >
-                <div className="relative aspect-[4/3] bg-[#FCF8EE] overflow-hidden">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                <div className="relative aspect-[4/3] bg-[#F5F4F2] overflow-hidden border-b border-[#0D4F2C]/8">
+                  <ProductPhoto
+                    product={product}
+                    imgClassName="group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
-                  <span className="absolute top-3.5 left-3.5 rounded-full bg-white/95 backdrop-blur-sm px-3 py-1 font-mono text-[10px] font-bold text-[#0D4F2C] shadow-sm">
+                  <span className="absolute top-3.5 left-3.5 rounded-full bg-white/95 backdrop-blur-sm border border-[#0D4F2C]/10 px-3 py-1 font-mono text-[10px] font-bold text-[#0D4F2C] shadow-sm">
                     {product.category}
                   </span>
-                  <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1 rounded-full bg-[#0D4F2C]/90 text-[#A2D824] px-2.5 py-1 font-mono text-[10px] font-bold">
+                  <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1 rounded-full bg-[#0D4F2C]/92 text-[#A2D824] px-2.5 py-1 font-mono text-[10px] font-bold shadow-sm">
                     <CheckCircle2 className="w-3 h-3" />
                     <span>{product.badgeText}</span>
                   </span>

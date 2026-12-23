@@ -35,6 +35,7 @@ export interface SupplementProduct {
   tagline: string;
   description: string;
   image: string;
+  imageFit?: 'contain' | 'cover-bottom';
   badgeText: 'In Stock' | 'Direct Order' | 'Confirmed on WhatsApp';
   somaticBenefits: string[];
   bioIngredients: string[];

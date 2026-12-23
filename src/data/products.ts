@@ -1,10 +1,5 @@
 import { SupplementProduct } from '../types/wellness';
 
-const IMG_CAPSULES = '/src/assets/images/product_botanical_capsules_1797500574954.jpg';
-const IMG_BREW = '/src/assets/images/product_herbal_brew_1797500574613.jpg';
-const IMG_SOFTGELS = '/src/assets/images/product_cellular_softgels_1797500575006.jpg';
-const IMG_GUMMIES = '/src/assets/images/product_berry_gummies_1797500575083.jpg';
-
 export const PRODUCT_CATEGORIES = [
   'All',
   'Weight & Metabolism',
@@ -24,7 +19,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Bioavailable Calcium, Magnesium & Vitamin D3 Matrix',
     description:
       'Formulated to nourish bone mineral density, smooth neuromuscular contraction, and nocturnal nervous system calm without chalky synthetic binders.',
-    image: IMG_CAPSULES,
+    image: '/assets/aistudio/IMG_0921-1638x2048_440bac3b.jpg',
     badgeText: 'In Stock',
     somaticBenefits: [
       'Supports optimal bone matrix mineralization and tensile strength',
@@ -49,7 +44,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Botanical Metabolic Catalyst & Satiety Balance',
     description:
       'A gentle, non-jittery botanical metabolic formula designed to assist healthy insulin sensitivity, reduce afternoon cravings, and mobilize stubborn visceral fat stores.',
-    image: IMG_SOFTGELS,
+    image: '/assets/aistudio/images__24__cdf13b96.jpeg',
     badgeText: 'Direct Order',
     somaticBenefits: [
       'Promotes balanced post-meal blood glucose response',
@@ -74,7 +69,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Silymarin Milk Thistle & Artichoke Cellular Shield',
     description:
       'Concentrated hepatoprotective botanicals crafted to support bile flow, cellular liver enzyme regeneration, and clean clearance of environmental and metabolic toxins.',
-    image: IMG_CAPSULES,
+    image: '/assets/aistudio/Liver_care_3f8e670f.jpg',
     badgeText: 'In Stock',
     somaticBenefits: [
       'Supports healthy ALT/AST enzyme balance and bile synthesis',
@@ -99,7 +94,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Soluble Prebiotic Fiber & Soothing Gut Botanicals',
     description:
       'Gentle sweeping fiber and gut-mucosal botanicals that clear stagnant waste, calm bloating, and restore regular peristalsis without harsh laxative cramping.',
-    image: IMG_CAPSULES,
+    image: '/assets/aistudio/Colon_Detox_061a08e2.jpg',
     badgeText: 'Confirmed on WhatsApp',
     somaticBenefits: [
       'Relieves persistent bloating, gas, and irregular bowel transit',
@@ -124,7 +119,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Full-Spectrum Superfood Greens & Adaptogen Complex',
     description:
       'Built to rebuild depleted adrenal reserves, support oxygen transport, and deliver dense bioavailable phytonutrients for sustained daily vitality.',
-    image: IMG_CAPSULES,
+    image: '/assets/aistudio/TOTAL-VITALITY-BLEND_1d273033.jpg',
     badgeText: 'In Stock',
     somaticBenefits: [
       'Restores steady cellular energy without caffeine crashes',
@@ -149,7 +144,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Curcuminoid, Boswellia & Collagen Matrix',
     description:
       'Targeted botanical relief for stiff knees, shoulders, and lower back joints—calming inflammatory cytokines while nourishing synovial fluid lubrication.',
-    image: IMG_SOFTGELS,
+    image: '/assets/aistudio/JOINTFLEX_43ca89c3.jpg',
     badgeText: 'Direct Order',
     somaticBenefits: [
       'Eases morning joint stiffness and improves range of motion',
@@ -174,7 +169,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Ultra-Pure Molecularly Distilled EPA & DHA',
     description:
       'Cold-extracted marine omega-3 triglycerides tested free of heavy metals, nourishing arterial flexibility, retinal clarity, and anti-inflammatory balance.',
-    image: IMG_SOFTGELS,
+    image: '/assets/aistudio/IMG_0923-1229x1536_caa1eee2.jpg',
     badgeText: 'In Stock',
     somaticBenefits: [
       'Supports healthy triglyceride levels and cardiovascular circulation',
@@ -198,7 +193,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Lion’s Mane, Bacopa & Ginkgo Neuro-Botanicals',
     description:
       'Clean herbal nootropic blend supporting memory recall, executive attention, and cerebral micro-circulation for demanding work and study cycles.',
-    image: IMG_CAPSULES,
+    image: '/assets/aistudio/Super_focus_4a0f8437.jpg',
     badgeText: 'In Stock',
     somaticBenefits: [
       'Clears afternoon brain fog and mental fatigue',
@@ -223,7 +218,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Trans-Resveratrol, Grape Seed & CoQ10 Shield',
     description:
       'High-potency polyphenol antioxidant blend formulated to activate longevity sirtuin pathways, protect vascular endothelial cells, and combat oxidative aging.',
-    image: IMG_SOFTGELS,
+    image: '/assets/aistudio/IMG_0926-1638x2048_05e1af9b.jpg',
     badgeText: 'Confirmed on WhatsApp',
     somaticBenefits: [
       'Defends cellular DNA against free radical oxidative stress',
@@ -248,7 +243,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Tongkat Ali, Maca & Zinc Bio-Vitality Complex',
     description:
       'Targeted botanical support for male hormonal vitality, physical endurance, lean muscle recovery, and confident energy across demanding schedules.',
-    image: IMG_CAPSULES,
+    image: '/assets/aistudio/Andro_T_2dcafdc3.jpg',
     badgeText: 'Direct Order',
     somaticBenefits: [
       'Supports healthy free testosterone and reproductive vitality',
@@ -273,7 +268,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Oolong, Hibiscus, Ginger & Lotus Leaf Brew',
     description:
       'An aromatic daily herbal infusion engineered to gently reduce water retention, stimulate digestive warmth, and pair seamlessly with Trimtone Enhancer.',
-    image: IMG_BREW,
+    image: '/assets/aistudio/TRIMTONE-TEA-2_6364ad0c.jpg',
     badgeText: 'In Stock',
     somaticBenefits: [
       'Flushes excess lymphatic fluid and reduces evening puffiness',
@@ -298,7 +293,8 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Roasted Herbal Tonic for Stamina & Prostate Care',
     description:
       'A rich, earthy caffeine-free herbal roast crafted to support healthy nitric oxide blood flow, kidney warmth, and grounded masculine stamina.',
-    image: IMG_BREW,
+    image: '/assets/aistudio/IMG_0905-1536x2048_bf2fc4ab.jpg',
+    imageFit: 'cover-bottom',
     badgeText: 'Direct Order',
     somaticBenefits: [
       'Supports peripheral vascular flow and physical endurance',
@@ -323,7 +319,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Red Raspberry Leaf, Shatavari & Rose Infusion',
     description:
       'Soothing womb-tonifying botanical tea formulated to balance monthly cycle comfort, ease PMS mood shifts, and support perimenopausal harmony.',
-    image: IMG_BREW,
+    image: '/assets/aistudio/FEMI-BREW_426ad6b6.jpg',
     badgeText: 'In Stock',
     somaticBenefits: [
       'Eases menstrual cramping and supports balanced cycle rhythm',
@@ -348,7 +344,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Organic Elderberry, Vitamin C & Zinc Pectin Gummies',
     description:
       'Delicious fruit-pectin gummies made without artificial dyes or high-fructose syrups, strengthening seasonal immunity and healthy growth for school-age kids.',
-    image: IMG_GUMMIES,
+    image: '/assets/aistudio/immunikids_gummies_77c74cc7.jpg',
     badgeText: 'In Stock',
     somaticBenefits: [
       'Fortifies upper respiratory and seasonal immune defenses',
@@ -373,7 +369,7 @@ export const SUPPLEMENT_PRODUCTS: SupplementProduct[] = [
     tagline: 'Biotin, Bamboo Silica & Antioxidant Berry Gummies',
     description:
       'Inside-out structural beauty nourishment supporting thicker hair follicles, luminous skin elasticity, and resilient nail beds through clean botanical cofactors.',
-    image: IMG_GUMMIES,
+    image: '/assets/aistudio/Hair_Skin_and_NIlas_04fe6857.jpg',
     badgeText: 'In Stock',
     somaticBenefits: [
       'Nourishes scalp circulation and keratin fiber strength',
