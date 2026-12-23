@@ -4,7 +4,6 @@ import {
   ChevronDown,
   Menu,
   MessageCircle,
-  Settings2,
   ShoppingBag,
   Sparkles,
   X,
@@ -357,9 +356,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     )
                   }
                   className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    openMenu === 'opportunity' ||
-                    currentView === 'opportunity' ||
-                    currentView === 'story-admin'
+                    openMenu === 'opportunity' || currentView === 'opportunity'
                       ? 'bg-[#0D4F2C] text-white'
                       : 'bg-[#A2D824]/20 text-[#0D4F2C] hover:bg-[#A2D824]/35'
                   }`}
@@ -389,17 +386,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                           </button>
                         ))}
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => handleLinkClick('story-admin')}
-                        className="w-full flex items-center justify-between px-4 py-3 bg-[#0D4F2C] text-white text-xs font-semibold hover:bg-[#093a20] transition-colors cursor-pointer"
-                      >
-                        <span className="inline-flex items-center gap-1.5">
-                          <Settings2 className="w-3.5 h-3.5 text-[#A2D824]" />
-                          <span>Manage Success Stories</span>
-                        </span>
-                        <span className="text-[#A2D824]">Admin →</span>
-                      </button>
                     </div>
                   </div>
                 )}
@@ -552,13 +538,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                       {sub.label}
                     </button>
                   ))}
-                  <button
-                    type="button"
-                    onClick={() => handleLinkClick('story-admin')}
-                    className="text-left px-3 py-2 rounded-lg text-xs font-bold text-[#0D4F2C] bg-[#A2D824]/20 hover:bg-[#A2D824]/30 cursor-pointer mt-1"
-                  >
-                    Manage Success Stories (Admin)
-                  </button>
                 </div>
               </div>
 

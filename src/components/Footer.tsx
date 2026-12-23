@@ -160,15 +160,6 @@ export const Footer: React.FC<FooterProps> = ({
                   </button>
                 </li>
               ))}
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('story-admin')}
-                  className="hover:text-[#A2D824] transition-colors text-left font-semibold text-[#A2D824] cursor-pointer"
-                >
-                  Story Admin Dashboard
-                </button>
-              </li>
             </ul>
           </div>
 
@@ -201,9 +192,26 @@ export const Footer: React.FC<FooterProps> = ({
           <p>
             &copy; {new Date().getFullYear()} Perfect Health Solutions. All rights reserved.
           </p>
-          <p>
-            Educational holistic wellness platform. Consult your physician for diagnosed medical conditions.
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigate('sitemap')}
+              className="hover:text-[#A2D824] font-semibold text-white/85 transition-colors cursor-pointer"
+            >
+              Sitemap
+            </button>
+            <a
+              href="/sitemap.xml"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#A2D824] font-mono text-[11px] text-white/75 transition-colors"
+            >
+              sitemap.xml
+            </a>
+            <span className="hidden md:inline text-white/50">
+              Educational holistic wellness platform. Consult your physician for diagnosed medical conditions.
+            </span>
+          </div>
         </div>
       </div>
     </footer>

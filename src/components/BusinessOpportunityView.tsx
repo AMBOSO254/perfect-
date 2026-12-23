@@ -8,10 +8,7 @@ import {
   ChevronRight,
   Globe2,
   MessageCircle,
-  Plus,
-  Settings2,
   Sparkles,
-  UploadCloud,
 } from 'lucide-react';
 import {
   OpportunitySectionId,
@@ -39,14 +36,12 @@ interface BusinessOpportunityViewProps {
   stories: SuccessStory[];
   initialSection?: OpportunitySectionId;
   onNavigate: (view: ViewType, category?: ProductCategory) => void;
-  onOpenAdmin: (options?: { editStoryId?: string; createNew?: boolean }) => void;
 }
 
 export const BusinessOpportunityView: React.FC<BusinessOpportunityViewProps> = ({
   stories,
   initialSection = 'explore',
   onNavigate,
-  onOpenAdmin,
 }) => {
   const [activeSection, setActiveSection] =
     useState<OpportunitySectionId>(initialSection);
@@ -109,15 +104,6 @@ export const BusinessOpportunityView: React.FC<BusinessOpportunityViewProps> = (
               </button>
             ))}
           </div>
-
-          <button
-            type="button"
-            onClick={() => onOpenAdmin()}
-            className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#E3007B]/10 hover:bg-[#E3007B]/18 text-[#E3007B] px-3.5 py-1.5 text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Settings2 className="w-3.5 h-3.5" />
-            <span>Manage Stories</span>
-          </button>
         </div>
       </div>
 
@@ -571,7 +557,7 @@ export const BusinessOpportunityView: React.FC<BusinessOpportunityViewProps> = (
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="max-w-2xl space-y-1.5">
               <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#E3007B]">
-                Success Stories · {publishedCount} Published · {orderedStories.length} Total Positions
+                Success Stories · {publishedCount} Featured Leader {publishedCount === 1 ? 'Journey' : 'Journeys'}
               </p>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0D4F2C] tracking-tight">
                 Real People. Real Journeys. Real Results.
@@ -591,23 +577,7 @@ export const BusinessOpportunityView: React.FC<BusinessOpportunityViewProps> = (
                     : 'bg-white text-[#0D4F2C] border-[#0D4F2C]/15 hover:border-[#0D4F2C]'
                 }`}
               >
-                {showFeaturedOnly ? 'Showing Featured' : 'All Positions'}
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenAdmin({ createNew: true })}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#E3007B] hover:bg-[#c8006c] text-white px-5 py-2.5 text-xs font-bold shadow-lg transition-colors cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-                <span>+ Add Success Story</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenAdmin()}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#0D4F2C]/10 hover:bg-[#0D4F2C]/18 text-[#0D4F2C] px-4 py-2.5 text-xs font-bold cursor-pointer"
-              >
-                <Settings2 className="w-3.5 h-3.5" />
-                <span>Manage</span>
+                {showFeaturedOnly ? 'Showing Featured' : 'All Stories'}
               </button>
             </div>
           </div>
@@ -616,29 +586,23 @@ export const BusinessOpportunityView: React.FC<BusinessOpportunityViewProps> = (
             {displayedStories.map((story) => {
               if (story.status === 'slot') {
                 return (
-                  <button
+                  <div
                     key={story.id}
-                    type="button"
-                    onClick={() => onOpenAdmin({ editStoryId: story.id })}
-                    className="group rounded-3xl border-2 border-dashed border-[#0D4F2C]/22 hover:border-[#E3007B] bg-[#FCF8EE] hover:bg-white p-6 flex flex-col items-center justify-center text-center min-h-[340px] transition-all cursor-pointer space-y-3"
+                    className="rounded-3xl border border-[#0D4F2C]/12 bg-[#FCF8EE]/70 p-6 flex flex-col items-center justify-center text-center min-h-[300px] space-y-2.5"
                   >
-                    <div className="w-12 h-12 rounded-2xl bg-[#0D4F2C]/8 group-hover:bg-[#E3007B]/12 text-[#0D4F2C] group-hover:text-[#E3007B] flex items-center justify-center transition-colors">
-                      <UploadCloud className="w-6 h-6" />
+                    <div className="w-11 h-11 rounded-2xl bg-[#0D4F2C]/8 text-[#0D4F2C]/65 flex items-center justify-center">
+                      <Sparkles className="w-5 h-5" />
                     </div>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0D4F2C]/55">
-                      Story Position #{story.slotNumber ?? story.order}
-                    </span>
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0D4F2C]/55">
+                      Story #{story.slotNumber ?? story.order}
+                    </p>
                     <h3 className="text-base font-extrabold text-[#0D4F2C]">
-                      Available for upload
+                      Coming Soon
                     </h3>
                     <p className="text-xs text-[#0D4F2C]/65 max-w-[220px] leading-relaxed">
-                      Add a verified leader story, photo gallery, video, PDF, or PowerPoint deck via the Story Dashboard.
+                      Additional verified leader journeys are being prepared for publication.
                     </p>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white group-hover:bg-[#E3007B] text-[#0D4F2C] group-hover:text-white border border-[#0D4F2C]/15 group-hover:border-[#E3007B] px-4 py-1.5 text-xs font-bold transition-colors">
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>Upload Story</span>
-                    </span>
-                  </button>
+                  </div>
                 );
               }
 
@@ -754,14 +718,6 @@ export const BusinessOpportunityView: React.FC<BusinessOpportunityViewProps> = (
                 <MessageCircle className="w-5 h-5" />
                 <span>Chat on WhatsApp · 0722 353 225</span>
               </a>
-              <button
-                type="button"
-                onClick={() => onOpenAdmin({ createNew: true })}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white/12 hover:bg-white/20 border border-white/20 text-white px-6 py-3.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-                <span>+ Add a Success Story (Admin)</span>
-              </button>
               <p className="text-[11px] text-white/65 text-center leading-relaxed pt-1">
                 Results require effort, consistency, and real product sales. Zero guaranteed income claims.
               </p>
@@ -770,14 +726,10 @@ export const BusinessOpportunityView: React.FC<BusinessOpportunityViewProps> = (
         </section>
       </div>
 
-      {/* Interactive Story Viewer Modal */}
+      {/* Interactive Story Viewer Modal (Read-Only for Public Visitors) */}
       <SuccessStoryViewer
         story={activeStory}
         onClose={() => setActiveStory(null)}
-        onEdit={(story) => {
-          setActiveStory(null);
-          onOpenAdmin({ editStoryId: story.id });
-        }}
       />
     </div>
   );

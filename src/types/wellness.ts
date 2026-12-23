@@ -7,7 +7,8 @@ export type ViewType =
   | 'opportunity'
   | 'story-admin'
   | 'recipes'
-  | 'about';
+  | 'about'
+  | 'sitemap';
 
 export type ProductCategory =
   | 'All'

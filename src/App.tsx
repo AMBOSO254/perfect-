@@ -17,25 +17,38 @@ import { BusinessOpportunityView } from './components/BusinessOpportunityView';
 import { StoryAdminDashboard } from './components/StoryAdminDashboard';
 import { RecipesView } from './components/RecipesView';
 import { AboutView } from './components/AboutView';
+import { SitemapView } from './components/SitemapView';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer } from './components/CartDrawer';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { Footer } from './components/Footer';
 import { loadStories } from './utils/storyStorage';
+import {
+  applyPageSeo,
+  normalizePathname,
+  resolveRouteFromLocation,
+  VIEW_PATHS,
+} from './utils/seo';
 
 const CART_STORAGE_KEY = 'wellness_miss_g_cart_v1';
 
 export default function App() {
-  const [currentView, setCurrentView] = useState<ViewType>('home');
+  const [initialRoute] = useState(() => {
+    if (typeof window === 'undefined') {
+      return { view: 'home' as ViewType, opportunitySection: 'explore' as OpportunitySectionId };
+    }
+    return resolveRouteFromLocation(window.location.pathname, window.location.hash);
+  });
+
+  const [currentView, setCurrentView] = useState<ViewType>(initialRoute.view);
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('All');
   const [activeProduct, setActiveProduct] = useState<SupplementProduct | null>(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [toastProduct, setToastProduct] = useState<string | null>(null);
   const [stories, setStories] = useState<SuccessStory[]>(() => loadStories());
-  const [opportunitySection, setOpportunitySection] =
-    useState<OpportunitySectionId>('explore');
-  const [adminEditStoryId, setAdminEditStoryId] = useState<string | null>(null);
-  const [adminCreateNew, setAdminCreateNew] = useState(false);
+  const [opportunitySection, setOpportunitySection] = useState<OpportunitySectionId>(
+    initialRoute.opportunitySection ?? 'explore'
+  );
 
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
@@ -60,34 +73,77 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [toastProduct]);
 
+  useEffect(() => {
+    applyPageSeo(currentView);
+  }, [currentView]);
+
+  useEffect(() => {
+    // Normalize legacy public hash links (e.g. /#products -> /products) while keeping private #/admin accessible
+    const route = resolveRouteFromLocation(window.location.pathname, window.location.hash);
+    if (route.view !== 'story-admin' && window.location.hash && !window.location.hash.startsWith('#opp-')) {
+      const targetPath = VIEW_PATHS[route.view];
+      if (normalizePathname(window.location.pathname) !== targetPath || window.location.hash !== '#') {
+        const keepSectionHash =
+          route.view === 'opportunity' &&
+          route.opportunitySection &&
+          route.opportunitySection !== 'explore'
+            ? `#${route.opportunitySection}`
+            : '';
+        window.history.replaceState({ view: route.view }, '', `${targetPath}${keepSectionHash}`);
+      }
+    }
+
+    const syncFromLocation = () => {
+      const next = resolveRouteFromLocation(window.location.pathname, window.location.hash);
+      setCurrentView(next.view);
+      if (next.view === 'opportunity') {
+        setOpportunitySection(next.opportunitySection ?? 'explore');
+        if (!next.opportunitySection || next.opportunitySection === 'explore') {
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
+    };
+
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', syncFromLocation);
+    };
+  }, []);
+
+  const pushCleanPath = (view: ViewType) => {
+    const targetPath = VIEW_PATHS[view];
+    if (normalizePathname(window.location.pathname) !== targetPath || window.location.hash) {
+      window.history.pushState({ view }, '', targetPath);
+    }
+  };
+
   const handleNavigate = (view: ViewType, category: ProductCategory = 'All') => {
+    pushCleanPath(view);
     setCurrentView(view);
     if (view === 'products') {
       setSelectedCategory(category);
-    }
-    if (view === 'story-admin') {
-      setAdminEditStoryId(null);
-      setAdminCreateNew(false);
     }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const handleOpenOpportunity = (section: OpportunitySectionId = 'explore') => {
+    pushCleanPath('opportunity');
     setOpportunitySection(section);
     setCurrentView('opportunity');
     if (section === 'explore') {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    } else if (currentView === 'opportunity') {
+      const el = document.getElementById(`opp-${section}`);
+      if (el) {
+        const yOffset = -112;
+        const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
     }
-  };
-
-  const handleOpenAdmin = (options?: {
-    editStoryId?: string;
-    createNew?: boolean;
-  }) => {
-    setAdminEditStoryId(options?.editStoryId ?? null);
-    setAdminCreateNew(Boolean(options?.createNew));
-    setCurrentView('story-admin');
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const handleAddToCart = (product: SupplementProduct, openDrawer = false) => {
@@ -169,7 +225,6 @@ export default function App() {
             stories={stories}
             initialSection={opportunitySection}
             onNavigate={handleNavigate}
-            onOpenAdmin={handleOpenAdmin}
           />
         )}
 
@@ -178,8 +233,6 @@ export default function App() {
             stories={stories}
             onStoriesChange={setStories}
             onBackToOpportunity={() => handleOpenOpportunity('stories')}
-            initialEditStoryId={adminEditStoryId}
-            initialCreateNew={adminCreateNew}
           />
         )}
 
@@ -191,6 +244,13 @@ export default function App() {
         )}
 
         {currentView === 'about' && <AboutView onNavigate={handleNavigate} />}
+
+        {currentView === 'sitemap' && (
+          <SitemapView
+            onNavigate={handleNavigate}
+            onOpenOpportunity={handleOpenOpportunity}
+          />
+        )}
       </main>
 
       <Footer

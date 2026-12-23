@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /story-admin
+
+Sitemap: https://perfecthealthsolutions.co.ke/sitemap.xml
