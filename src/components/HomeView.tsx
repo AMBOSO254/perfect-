@@ -23,6 +23,7 @@ import {
 } from '../data/programsAndContent';
 import { SilentAutoplayVideo } from './SilentAutoplayVideo';
 import { TechPartnersMarquee } from './TechPartnersMarquee';
+import { ProductTestimonialsSection } from './ProductTestimonialsSection';
 import { CertificationsSection } from './CertificationsSection';
 
 interface HomeViewProps {
@@ -145,7 +146,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
       {/* 2. PARTNERS INFINITE MARQUEE */}
       <TechPartnersMarquee />
 
-      {/* 3. OUR SPECIALIZED WELLNESS SERVICES (3-COLUMN BENTO GRID) */}
+      {/* 3. PRODUCT TESTIMONIALS & CUSTOMER JOURNEYS */}
+      <ProductTestimonialsSection onNavigate={onNavigate} />
+
+      {/* 4. OUR SPECIALIZED WELLNESS SERVICES (3-COLUMN BENTO GRID) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div className="max-w-2xl mb-10">
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#E3007B]">
