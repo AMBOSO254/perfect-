@@ -193,21 +193,6 @@ export const Footer: React.FC<FooterProps> = ({
             &copy; {new Date().getFullYear()} Perfect Health Solutions. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('sitemap')}
-              className="hover:text-[#A2D824] font-semibold text-white/85 transition-colors cursor-pointer"
-            >
-              Sitemap
-            </button>
-            <a
-              href="/sitemap.xml"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#A2D824] font-mono text-[11px] text-white/75 transition-colors"
-            >
-              sitemap.xml
-            </a>
             <span className="hidden md:inline text-white/50">
               Educational holistic wellness platform. Consult your physician for diagnosed medical conditions.
             </span>
